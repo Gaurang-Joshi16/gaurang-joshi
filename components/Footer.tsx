@@ -49,11 +49,11 @@ export default function Footer() {
       {/* Top separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
 
-      <div className="relative px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 pt-16 pb-10 overflow-hidden">
+      <div className="relative w-full px-4 sm:px-6 md:px-8 pt-16 pb-10 overflow-hidden">
         {/* Ambient glow */}
         <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[300px] w-[600px] rounded-full bg-violet-700/4 blur-[120px]" />
 
-        <div className="relative mx-auto max-w-[1400px]">
+        <div className="relative w-full mx-auto max-w-[1400px]">
           {/* Main grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
 

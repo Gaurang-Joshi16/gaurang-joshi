@@ -20,7 +20,7 @@ export default function Navbar() {
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 md:px-8 max-w-[1400px] mx-auto"
+      className="fixed top-6 left-0 right-0 z-50 flex justify-between px-4 sm:px-6 w-full max-w-[1400px] mx-auto"
     >
       <nav className="relative flex items-center justify-between w-full px-6 py-4 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] transition-all hover:bg-white/10">
         <Link href="/" className="text-xl font-bold tracking-tighter text-white">
@@ -28,7 +28,7 @@ export default function Navbar() {
         </Link>
         
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex gap-6 items-center">
+        <div className="hidden md:flex gap-6 items-center">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -42,7 +42,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-white text-xl">
+        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white text-xl">
           ☰
         </button>
 

@@ -455,8 +455,7 @@ export default function CuratedWorkSection() {
           {/* Side progress dots */}
           <ScrollProgressDots active={active} />
 
-          {/* ── Content centred inside viewport ── */}
-          <div className="mx-auto max-w-[1400px] w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14">
+          <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
 
             {/* Section heading — compact, above columns */}
             <motion.div

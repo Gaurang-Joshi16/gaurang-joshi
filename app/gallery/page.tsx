@@ -27,18 +27,20 @@ export default function GalleryPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-24 overflow-x-hidden">
-      <h1 
-        className="text-5xl md:text-7xl font-light tracking-tight text-white text-center mb-16"
-        style={{ fontFamily: "var(--font-playfair, 'Playfair Display', serif)" }}
-      >
-        Moments I{" "}
-        <span className="italic bg-gradient-to-r from-purple-400 to-pink-500 text-transparent bg-clip-text">
-          Capture
-        </span>
-      </h1>
+    <div className="min-h-screen bg-black text-white w-full overflow-x-hidden">
+      <div className="w-full px-4 sm:px-6 md:px-8 py-24">
+        <div className="w-full max-w-[1400px] mx-auto">
+          <h1 
+            className="text-5xl md:text-7xl font-light tracking-tight text-white text-center mb-16"
+            style={{ fontFamily: "var(--font-playfair, 'Playfair Display', serif)" }}
+          >
+            Moments I{" "}
+            <span className="italic bg-gradient-to-r from-purple-400 to-pink-500 text-transparent bg-clip-text">
+              Capture
+            </span>
+          </h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
         {images.map((src, index) => (
           <div
             key={index}
@@ -51,6 +53,8 @@ export default function GalleryPage() {
             />
           </div>
         ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -202,9 +202,9 @@ export default function ExperienceTimeline() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-20 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 z-10"
+      className="relative w-full py-20 px-4 sm:px-6 md:px-8 z-10"
     >
-      <div className="relative mx-auto max-w-[1400px]">
+      <div className="relative w-full mx-auto max-w-[1400px]">
         
         {/* Continuous scroll line background */}
         <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-white/10" />

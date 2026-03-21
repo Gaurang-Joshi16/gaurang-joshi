@@ -241,7 +241,7 @@ export default function QuotesSection() {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
 
         {/* ─── Section header — tight mb so heading feels connected to cards ─── */}
-        <div className="flex-shrink-0 max-w-[1400px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 mb-6">
+        <div className="w-full max-w-[1400px] mx-auto flex-shrink-0 px-4 sm:px-6 md:px-8 mb-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -308,7 +308,7 @@ export default function QuotesSection() {
         </div>
 
         {/* Scroll progress bar */}
-        <div className="flex-shrink-0 max-w-[1400px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 mt-8">
+        <div className="w-full max-w-[1400px] mx-auto flex-shrink-0 px-4 sm:px-6 md:px-8 mt-8">
           <div className="flex items-center gap-4">
             <div className="h-px flex-1 bg-white/[0.05] relative overflow-hidden rounded-full">
               <motion.div
