@@ -429,7 +429,7 @@ export default function CuratedWorkSection() {
         ref={sectionRef}
         id="work"
         style={{ height: `${TOTAL * 120}vh` }}
-        className="relative w-full z-10"
+        className="relative w-full z-10 overscroll-none"
       >
         {/* ── Sticky shell — vertically CENTERS content in viewport ── */}
         <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
@@ -463,7 +463,7 @@ export default function CuratedWorkSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3"
+              className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 will-change-transform transform-gpu"
             >
               <div>
                 <motion.p

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   Mail,
   Database,
@@ -18,6 +18,9 @@ import {
   Figma,
   Frame,
   PenTool,
+  ArrowUpRight,
+  Code,
+  Terminal,
 } from "lucide-react";
 
 /* ─────────────────────────────────────────────
@@ -109,7 +112,7 @@ const SOCIAL_PLATFORMS = [
    ANIMATION VARIANTS
 ───────────────────────────────────────────── */
 
-const container = {
+const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 };
@@ -541,11 +544,11 @@ export default function BentoGridSection() {
 
       {/* 2-col bento grid */}
       <motion.div
-        variants={container}
+        variants={stagger}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        className="mx-auto grid max-w-[1400px] grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-4"
+        viewport={{ once: true, margin: "-100px" }}
+        className="mx-auto grid max-w-[1400px] grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-4 will-change-transform transform-gpu"
       >
         {/* LEFT COLUMN */}
         <div className="flex flex-col gap-4">

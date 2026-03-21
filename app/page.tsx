@@ -13,7 +13,7 @@ import React from 'react';
 
 export default function Home() {
   return (
-    <main className="w-full min-h-screen overflow-x-hidden bg-black">
+    <main className="w-full min-h-screen bg-black">
       <HomeScrollRestorer />
       <Navbar />
 

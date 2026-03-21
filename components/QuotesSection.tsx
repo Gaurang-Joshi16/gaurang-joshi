@@ -7,6 +7,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
+import { QuoteIcon } from "lucide-react";
 
 /* ─────────────────────────────────────────────
    QUOTES DATA
@@ -228,7 +229,7 @@ export default function QuotesSection() {
     <section
       ref={sectionRef}
       id="inspiration"
-      className="relative h-[280vh] w-full z-10"
+      className="relative h-[280vh] w-full z-10 overscroll-none"
     >
       {/* Ambient glow */}
       <div className="pointer-events-none absolute top-0 left-1/4 h-[600px] w-[600px] rounded-full bg-violet-700/5 blur-[140px]" />
@@ -247,6 +248,7 @@ export default function QuotesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 80, damping: 20 }}
+            className="will-change-transform transform-gpu"
           >
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.28em] text-white/25">
               Inspiration
@@ -277,7 +279,7 @@ export default function QuotesSection() {
         <div className="flex-1 flex items-center overflow-visible">
           <motion.div
             style={{ x }}
-            className="flex gap-8 pl-4 sm:pl-6 md:pl-8 lg:pl-10 xl:pl-14 will-change-transform"
+            className="flex gap-8 pl-4 sm:pl-6 md:pl-8 lg:pl-10 xl:pl-14 will-change-transform transform-gpu"
           >
             {QUOTES.map((quote, i) => (
               <QuoteCard key={i} quote={quote} index={i} />

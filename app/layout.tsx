@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`dark ${spaceGrotesk.variable} ${playfair.variable}`}>
-      <body className="antialiased w-full min-h-screen overflow-x-hidden bg-black text-white selection:bg-purple-500 selection:text-white font-sans">
+      <body className="antialiased w-full min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white font-sans">
         <ScrollRestoration />
         {children}
       </body>

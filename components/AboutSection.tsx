@@ -333,7 +333,7 @@ export default function AboutSection() {
             variants={container}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
-            className="flex flex-col"
+            className="flex flex-col will-change-transform transform-gpu"
           >
             {/* Heading */}
             <motion.h2
