@@ -1,62 +1,66 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { Menu, X, AudioLines, Sun, Moon } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+const links = [
+  ['Work', '/#work'], ['Tech stack', '/#tech-stack'], ['Workflow', '/workflow'], ['About', '/#about'], ['Interests', '/interests'],
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Work', href: '/#work' },
-    { name: 'Tech Stack', href: '/#tech-stack' },
-    { name: 'About', href: '/#about' },
-    { name: 'Contact', href: '/#contact' },
-  ];
-
+  const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const [overPortrait, setOverPortrait] = useState(pathname === '/');
+  useEffect(() => {
+    const hero = document.querySelector('.hero-scene');
+    if (!hero) { setOverPortrait(false); return; }
+    const observer = new IntersectionObserver(([entry]) => setOverPortrait(entry.isIntersecting), {
+      rootMargin: '-48px 0px 0px 0px',
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
+  useEffect(() => { setDark(document.documentElement.dataset.theme === 'dark'); }, []);
+  function changeTheme() {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? 'dark' : 'light';
+    try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch {}
+    setDark(next);
+  }
   return (
-    <motion.div
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-6 left-0 right-0 z-50 flex justify-between px-4 sm:px-6 w-full max-w-[1400px] mx-auto"
-    >
-      <nav className="relative flex items-center justify-between w-full px-6 py-4 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] transition-all hover:bg-white/10">
-        <Link href="/" className="text-xl font-bold tracking-tighter text-white">
-          Gaurang<span className="text-purple-400">.</span>
+    <header className="masthead" data-over-portrait={overPortrait} onKeyDown={event => { if (event.key === 'Escape' && open) { setOpen(false); document.getElementById('menu-trigger')?.focus(); } }}>
+      <div className="wrap nav-row"
+        onPointerMove={event => {
+          if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const bar = event.currentTarget;
+          const rect = bar.getBoundingClientRect();
+          bar.style.setProperty('--glass-light', ((event.clientX - rect.left) / rect.width * 100) + '%');
+        }}
+        onPointerLeave={event => event.currentTarget.style.removeProperty('--glass-light')}
+      >
+        <Link href="/" className="brand" aria-label="Gaurang Joshi, home" onClick={() => setOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">gj<span>.</span></span>
+          <span>Gaurang Joshi</span>
         </Link>
-        
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-6 items-center">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-white/70 hover:text-white relative group transition-colors"
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-purple-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(168,85,247,0.8)]"></span>
-            </Link>
-          ))}
+        <nav className="desktop-links" aria-label="Main navigation">
+          {links.map(([name, href]) => <Link key={name} href={href}>{name}</Link>)}
+        </nav>
+        <div className="nav-actions">
+          <button type="button" role="switch" aria-label="Dark mode" aria-checked={dark}
+            title={`Switch to ${dark ? 'light' : 'dark'} mode`} className="theme-switch" onClick={changeTheme}>
+            <span className="theme-track" aria-hidden="true">
+              <span className="theme-thumb"/>
+              <Sun size={13}/><Moon size={13}/>
+            </span>
+          </button>
+          <Link className="pill ink talk" href="/contact" onClick={() => setOpen(false)}>Let’s talk <AudioLines className="contact-spark" size={16} aria-hidden="true"/></Link>
+          <button id="menu-trigger" className="menu-button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
         </div>
-
-        {/* Mobile menu button */}
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white text-xl">
-          ☰
-        </button>
-
-        {/* Mobile dropdown */}
-        {isOpen && (
-          <div className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl flex flex-col items-center gap-6 py-6">
-            <Link href="/" onClick={() => setIsOpen(false)}>Home</Link>
-            <Link href="/#work" onClick={() => setIsOpen(false)}>Work</Link>
-            <Link href="/#tech-stack" onClick={() => setIsOpen(false)}>Tech Stack</Link>
-            <Link href="/#about" onClick={() => setIsOpen(false)}>About</Link>
-            <Link href="/#contact" onClick={() => setIsOpen(false)}>Contact</Link>
-          </div>
-        )}
-      </nav>
-    </motion.div>
+      </div>
+      <nav id="mobile-menu" className="mobile-links" aria-label="Mobile navigation" hidden={!open}>{links.map(([name, href]) => <Link key={name} href={href} onClick={() => setOpen(false)}>{name}</Link>)}</nav>
+    </header>
   );
 }

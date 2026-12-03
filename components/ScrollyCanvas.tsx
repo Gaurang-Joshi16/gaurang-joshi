@@ -85,11 +85,11 @@ export default function ScrollyCanvas({ children }: { children?: React.ReactNode
   }, [images, scrollYProgress]);
 
   return (
-    <section ref={containerRef} className="relative h-[200vh] lg:h-[500vh] bg-black overscroll-none transform-gpu">
+    <section ref={containerRef} className="relative h-[500vh] bg-black">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="w-full h-full block absolute inset-0 z-0 will-change-transform transform-gpu"
+          className="w-full h-full block absolute inset-0 z-0"
         />
         <div className="absolute inset-0 z-10 pointer-events-none">
           {React.Children.map(children, (child) => {

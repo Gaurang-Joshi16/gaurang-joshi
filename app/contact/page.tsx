@@ -1,0 +1,4 @@
+import ContactForm from '@/components/ContactForm';
+import ProfileCard from '@/components/ProfileCard';
+export const metadata={title:'Contact'};
+export default function Contact(){return <main id="content" className="wrap inner-page"><header className="detail-head"><p className="eyebrow"><i/> Contact</p><h1>Let’s build <em>something.</em></h1><p className="lede">Have an interface, web app or hardware idea in mind? Tell me what you’re working on.</p></header><div className="contact-layout"><aside><ProfileCard/><div className="contact-methods"><div><small>Email</small><a href="mailto:joshigaurang1666@gmail.com">joshigaurang1666@gmail.com</a></div><div><small>Elsewhere</small><p><a href="https://linkedin.com/in/gaurang-joshi-92a68b217">LinkedIn</a> · <a href="https://github.com/Gaurang-joshi16">GitHub</a> · <a href="https://wa.me/919049916016">WhatsApp</a></p></div></div></aside><ContactForm/></div></main>;}

@@ -1,37 +1,25 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Playfair_Display } from 'next/font/google';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import './globals.css';
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-playfair',
-  style: ['normal', 'italic'],
-});
+import './studio.css';
 
 export const metadata: Metadata = {
-  title: 'Gaurang Joshi | Creative Developer',
-  description: 'Portfolio of Gaurang Joshi, a Creative Developer specializing in scalable software and impactful IoT solutions.',
+  title: { default: 'Gaurang Joshi | Forward Deployed Engineer', template: '%s | Gaurang Joshi' },
+  description: 'Gaurang Joshi, Forward Deployed Engineer in Pune. Explore projects in interface design, software and embedded systems.',
 };
 
-import ScrollRestoration from '@/components/ScrollRestoration';
+const restoreTheme = "try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${spaceGrotesk.variable} ${playfair.variable}`}>
-      <body className="antialiased w-full min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white font-sans">
-        <ScrollRestoration />
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: restoreTheme }} /></head>
+      <body>
+        <a className="skip" href="#content">Skip to content</a>
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

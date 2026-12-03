@@ -150,7 +150,7 @@ function FloatingCard() {
       >
         {/* ── Main glass card ── */}
         <div
-          className="relative w-full max-w-[460px] sm:max-w-[500px] h-[560px] sm:h-[600px] mx-auto rounded-[32px] overflow-hidden"
+          className="relative w-[460px] sm:w-[500px] h-[560px] sm:h-[600px] rounded-[32px] overflow-hidden"
           style={{
             background:
               "linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)",
@@ -296,7 +296,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 md:px-8 z-10 overflow-hidden"
+      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 z-10 overflow-hidden"
       onMouseMove={handleSectionMouseMove}
     >
       {/* ── Static ambient background ── */}
@@ -314,7 +314,7 @@ export default function AboutSection() {
         }}
       />
 
-      <div className="relative w-full max-w-[1400px] mx-auto">
+      <div className="relative mx-auto max-w-[1400px]">
         {/* Section label */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -333,7 +333,7 @@ export default function AboutSection() {
             variants={container}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
-            className="flex flex-col will-change-transform transform-gpu"
+            className="flex flex-col"
           >
             {/* Heading */}
             <motion.h2
