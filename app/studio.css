@@ -400,6 +400,10 @@ html {scroll-padding-top:6rem}
   .contact-editor {justify-self:stretch;width:100%;max-width:19rem;transform:rotate(1deg);font-size:.75rem}
   .availability-copy .card-label {font-size:.65rem}
 }
+@media(max-width:350px){
+  .masthead .talk {padding-inline:.6rem}
+  .masthead .contact-spark {display:none}
+}
 @media(prefers-reduced-transparency:reduce) {
   .masthead .nav-row,.masthead .mobile-links {background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
   .masthead[data-over-portrait=true] {color:var(--ink)}

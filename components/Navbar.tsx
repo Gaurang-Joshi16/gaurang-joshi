@@ -41,9 +41,8 @@ export default function Navbar() {
         }}
         onPointerLeave={event => event.currentTarget.style.removeProperty('--glass-light')}
       >
-        <Link href="/" className="brand" aria-label="Gaurang Joshi, home" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">gj<span>.</span></span>
-          <span>Gaurang Joshi</span>
+        <Link href="/" className="brand" aria-label="Gaurang, home" onClick={() => setOpen(false)}>
+          <span className="brand-mark">Gaurang<span>.</span></span>
         </Link>
         <nav className="desktop-links" aria-label="Main navigation">
           {links.map(([name, href]) => <Link key={name} href={href}>{name}</Link>)}
