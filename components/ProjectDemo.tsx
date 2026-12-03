@@ -14,18 +14,32 @@ function BrailleDemo() {
     <p role="status">{feedback}</p></>;
 }
 
-function InventoryDemo() {
-  const [stock,setStock]=useState(12);
-  return <><p>Receive or dispatch a sample component to update its inventory.</p>
-    <div className="demo-reading"><span>Sensor modules</span><strong aria-live="polite">{stock} in stock</strong></div>
-    <div className="demo-actions"><button className="demo-button" onClick={()=>setStock(n=>n+1)}>Receive one</button><button className="demo-button" disabled={!stock} onClick={()=>setStock(n=>Math.max(0,n-1))}>Dispatch one</button></div></>;
+function RollDemo() {
+  const [stage,setStage]=useState(0);
+  const stages=['Awaiting inspection','Accepted for dispatch','Dispatched'];
+  return <><p>Follow a sample fabric roll through inspection and shipment.</p>
+    <div className="demo-reading"><span>Fabric roll R-014</span><strong aria-live="polite">{stages[stage]}</strong></div>
+    <div className="demo-actions"><button className="demo-button" disabled={stage!==0} onClick={()=>setStage(1)}>Pass inspection</button>
+      <button className="demo-button" disabled={stage!==1} onClick={()=>setStage(2)}>Dispatch roll</button>
+      {stage===2 && <button className="demo-button" onClick={()=>setStage(0)}>Start again</button>}</div></>;
 }
 
-function ClubDemo() {
-  const [joined,setJoined]=useState(false);
-  return <><p>Try a student registration for a sample club event.</p>
-    <div className="demo-reading"><span>Campus coding meetup</span><strong aria-live="polite">{joined?'Registered':'Registration open'}</strong></div>
-    <button className="demo-button" onClick={()=>setJoined(!joined)}>{joined?'Cancel registration':'Register for meetup'}</button></>;
+function CareerDemo() {
+  const [skills,setSkills]=useState('React, JavaScript');
+  const required=['React','TypeScript','SQL'];
+  const listed=skills.toLowerCase().split(',').map(s=>s.trim());
+  const missing=required.filter(s=>!listed.includes(s.toLowerCase()));
+  return <><p>Compare your skills with a sample role requiring React, TypeScript and SQL.</p>
+    <label className="demo-skills">Your skills, separated by commas<input value={skills} onChange={event=>setSkills(event.target.value)}/></label>
+    <p role="status">{missing.length ? 'Skills to develop · '+missing.join(', ') : 'All three skills match the sample role.'}</p></>;
+}
+
+function SupportDemo() {
+  const [reply,setReply]=useState('');
+  return <><p>Try two paths through a sample support workflow. The example policy allows returns within 14 days.</p>
+    <div className="demo-actions"><button className="demo-button" onClick={()=>setReply('Policy reply · You can request a return within 14 days.')}>When can I return an order?</button>
+      <button className="demo-button" onClick={()=>setReply('Human handoff · A sample escalation is queued for the support team.')}>I need a person</button></div>
+    <p role="status">{reply}</p></>;
 }
 
 function SensorDemo() {
@@ -36,7 +50,8 @@ function SensorDemo() {
 }
 
 const demos: Record<string,React.ComponentType> = {
-  dotwise: BrailleDemo, 'industry-pro': InventoryDemo, clubspark: ClubDemo, 'ai-surveillance': SensorDemo,
+  dotwise: BrailleDemo, 'industry-pro': RollDemo, 'career-ai': CareerDemo,
+  'customer-care-agent': SupportDemo, 'ai-surveillance': SensorDemo,
 };
 
 export default function ProjectDemo({slug}:{slug:string}) {

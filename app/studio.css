@@ -313,6 +313,12 @@ html {scroll-padding-top:6rem}
 @keyframes case-slide {from{opacity:.5;transform:translateX(var(--slide-in)) rotateY(-3deg)}to{opacity:1;transform:none}}
 @keyframes shard-launch {0%{transform:none;filter:brightness(1)}18%{transform:translate(calc(var(--shard-x)*.05),calc(var(--shard-y)*.05));filter:brightness(1.2)}100%{transform:translate3d(var(--shard-x),var(--shard-y),100px) rotate(var(--turn));opacity:0}}
 .case-links {flex-wrap:wrap;margin-top:1.5rem}
+.case-figures {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem;margin-block:2rem}
+.case-figures img {display:block;width:100%;height:auto;max-height:28rem;object-fit:contain;border-radius:.85rem}
+.case-figures figcaption {margin-top:.65rem;font-size:.91rem;line-height:1.45;color:var(--muted)}
+.demo-skills {display:grid;gap:.45rem;margin-top:1rem}
+.demo-skills input {border:1px solid var(--line);border-radius:.5rem;padding:.65rem .85rem;color:var(--ink);background:var(--surface)}
+.project-demo p + .demo-actions {margin-top:1rem}
 .project-demo {max-width:780px;margin:2rem 0;padding:clamp(1.4rem,3vw,2.8rem);border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .project-demo h2 {font-size:clamp(1.7rem,3vw,3rem);letter-spacing:-.055em;margin:.5rem 0}
 .project-demo>p {line-height:1.55}

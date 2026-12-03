@@ -42,9 +42,9 @@ export default function CuratedWorkSection() {
   }, []);
 
   function slide(by: number) {
-    if (opening.current) return;
+    if (opening.current || (by < 0 && index === 0)) return;
     setDirection(by);
-    setIndex(i => (i + by + projects.length) % projects.length);
+    setIndex(i => Math.max(0, i + by) % projects.length);
   }
 
   function open(event: MouseEvent<HTMLAnchorElement>) {
@@ -68,7 +68,7 @@ export default function CuratedWorkSection() {
       if (event.target instanceof Element && event.target.closest('.showcase-link')) region.current?.querySelector<HTMLAnchorElement>('.showcase-link')?.focus();
     }}>
     <div className="section-head"><div><p className="eyebrow"><i/> Project index</p><h2 id="work-heading">Selected <em>work.</em></h2></div>
-      <div className="project-switch"><button aria-label="Previous project" onClick={()=>slide(-1)} disabled={!!impact}><ChevronLeft/></button>
+      <div className="project-switch">{index > 0 && <button aria-label="Previous project" onClick={()=>slide(-1)} disabled={!!impact}><ChevronLeft/></button>}
         <span className="mono" aria-live="polite">{String(index+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span>
         <button aria-label="Next project" onClick={()=>slide(1)} disabled={!!impact}><ChevronRight/></button></div>
     </div>

@@ -35,7 +35,7 @@ export default function LiquidPortrait() {
       const distance = Math.hypot(tx - x, ty - y);
       x += (tx - x) * blend;
       y += (ty - y) * blend;
-      const targetRadius = active ? Math.min(200, Math.min(width, height) * 0.29) : 0;
+      const targetRadius = active ? Math.min(104, Math.min(width, height) * 0.15) : 0;
       radius += (targetRadius - radius) * blend;
       if (!reduced.matches) phase += dt * 0.002;
       image!.style.clipPath = contour(x, y, radius, phase, Math.min(distance / width, 0.18));
